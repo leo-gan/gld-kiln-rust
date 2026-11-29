@@ -1,5 +1,7 @@
 # gld-kiln-rust
 
+>[Serialization](https://leo-gan.github.io/serialization/) is the hub for the theory, the history, and the benchmarks.
+
 gld-kiln-rust is a [Kiln](https://leo-gan.github.io/gld-kiln/spec/) codec
 written in Rust. The runtime and the code generator are Rust. They do not wrap
 another language's Kiln library. This crate is not the specification.
