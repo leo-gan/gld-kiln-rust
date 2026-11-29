@@ -204,9 +204,9 @@ fn check_quant(items: &[Raw<'_>], trusted: bool) -> Result<(), Error> {
         let groups = (item.shape[axis] as u128 + u128::from(item.group_size) - 1)
             / u128::from(item.group_size);
         let mut other_dims = 1u64;
-        for dim in 0..item.rank as usize {
+        for (dim, extent) in item.shape.iter().enumerate().take(item.rank as usize) {
             if dim != axis {
-                other_dims = mul_u64(other_dims as u128, item.shape[dim] as u128)?;
+                other_dims = mul_u64(other_dims as u128, u128::from(*extent))?;
             }
         }
         let expect = mul_u64(groups, other_dims as u128)?;
